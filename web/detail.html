@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>데이터 상세 - AI HUB Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><a href="/" style="color:inherit; text-decoration:none;">AI HUB</a></div>
+      <div></div>
+    </header>
+    <main class="container">
+      <section class="panel">
+        <div class="panel-header"><h2><span class="icon star"></span> 데이터 상세</h2></div>
+        <div id="detail"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-header"><h2><span class="icon search"></span> 관련 데이터</h2></div>
+        <div id="related" class="results"></div>
+      </section>
+    </main>
+    <script type="module">
+      const API_BASE = '';
+      async function fetchJSON(url){
+        const res = await fetch(url);
+        if(!res.ok) throw new Error('요청 실패');
+        return res.json();
+      }
+      const el = document.getElementById('detail');
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      const rel = document.getElementById('related');
+      if(!id){ el.innerHTML = '<div class="msg">잘못된 요청입니다.</div>'; }
+      else{
+        try{
+          const data = await fetchJSON(API_BASE + '/api/dataset/'+encodeURIComponent(id));
+          const d = data.item;
+          el.innerHTML = `
+            <div class="cat">${d.category}</div>
+            <h1 class="title" style="font-size:22px; margin:6px 0 10px;">${d.title}</h1>
+            <div class="tags" style="margin-bottom:12px;">
+              <span class="tag"><span class="dot"></span>${d.category}</span>
+              <span class="tag">샘플</span>
+            </div>
+            <div class="desc" style="white-space:pre-wrap;">${d.description}</div>
+          `;
+          try{
+            const r = await fetchJSON(API_BASE + '/api/related/'+encodeURIComponent(d.id));
+            if (!r.results || !r.results.length){ rel.innerHTML = '<div class="msg">관련 데이터가 없습니다.</div>'; }
+            else{
+              rel.innerHTML = r.results.map(item => `
+                <a class="card" href="/detail.html?id=${encodeURIComponent(item.id)}">
+                  <div class="cat">${item.category}</div>
+                  <div class="title">${item.title}</div>
+                  <div class="desc">${item.description}</div>
+                </a>
+              `).join('');
+            }
+          }catch(e){ rel.innerHTML = '<div class="msg">관련 데이터를 불러오지 못했습니다.</div>'; }
+        }catch(e){
+          el.innerHTML = '<div class="msg">데이터를 불러오지 못했습니다.</div>';
+        }
+      }
+    </script>
+  </body>
+  </html>

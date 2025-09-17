@@ -1,0 +1,46 @@
+:root{ --bg:#ffffff; --card:#ffffff; --muted:#5b7083; --text:#0b1220; --accent:#0ea5e9; --border:#e5e7eb; }
+*{ box-sizing:border-box; }
+body{ margin:0; font:16px/1.5 system-ui, -apple-system, Segoe UI, Roboto; background:var(--bg); color:var(--text); }
+.topbar{ display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:#ffffff; color:var(--text); font-weight:800; position:sticky; top:0; z-index:10; box-shadow:0 4px 16px rgba(0,0,0,.08); border-bottom:1px solid var(--border); }
+.brand{ font-size:20px; letter-spacing:.5px; color:var(--text); }
+.container{ max-width:1000px; margin:24px auto; padding:0 16px; }
+.panel{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,.04); }
+input, select, button{ padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:#ffffff; color:var(--text); }
+input, select{ width:100%; max-width:320px; }
+button{ background:var(--accent); color:#ffffff; border:none; cursor:pointer; font-weight:700; }
+button:hover{ filter:brightness(1.05); }
+.controls{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+.results{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; margin-top:12px; }
+.card{ border:1px solid var(--border); background:#ffffff; border-radius:12px; padding:14px; transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease; }
+.card:hover{ transform:translateY(-2px); border-color:#d1d5db; box-shadow:0 8px 16px rgba(0,0,0,.06); }
+.cat{ font-size:12px; color:var(--muted); margin-bottom:6px; }
+.title{ font-weight:800; margin:4px 0; color:#0f172a; }
+.desc{ font-size:14px; color:#334155; }
+.msg{ margin-top:8px; min-height:22px; color:#b91c1c; }
+.footer{ text-align:center; padding:32px; color:#6b7280; }
+#auth-area{ font-weight:600; }
+
+/* Hero */
+.hero{ margin:16px auto 22px; max-width:1100px; padding:0 16px; }
+.hero-content{ border:1px solid var(--border); background:#f8fafc; border-radius:16px; padding:28px; box-shadow:0 8px 24px rgba(0,0,0,.06); }
+.hero h1{ margin:0 0 6px; font-size:28px; letter-spacing:.2px; color:#0f172a; }
+.hero p{ margin:0 0 12px; color:#334155; }
+.hero-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; font-weight:800; text-decoration:none; }
+.btn.primary{ background:var(--accent); color:#ffffff; }
+.btn.ghost{ background:#ffffff; color:#0f172a; border:1px solid var(--border); }
+.btn:hover{ filter:brightness(1.05); }
+
+.panel-header{ display:flex; align-items:center; gap:10px; justify-content:space-between; flex-wrap:wrap; }
+.panel-header .sub{ color:#9fb3c8; font-size:14px; }
+
+/* Tag styles */
+.tags{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.tag{ display:inline-flex; align-items:center; gap:6px; border:1px solid var(--border); background:#f8fafc; color:#0f172a; padding:4px 8px; border-radius:999px; font-size:12px; }
+.tag .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); display:inline-block; }
+
+/* Simple inline icons */
+.icon{ width:16px; height:16px; display:inline-block; vertical-align:middle; }
+.icon.search{ mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="%23000000"><path d="M10 18a8 8 0 1 1 5.293-14.293A8 8 0 0 1 10 18zm11 3-6.2-6.2" stroke="%23000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>') center/contain no-repeat; background:#0f172a; }
+.icon.star{ mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>') center/contain no-repeat; background:#f59e0b; }
+.icon.login{ mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10zM19 3h-6v2h6v14h-6v2h6a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg>') center/contain no-repeat; background:#0ea5e9; }

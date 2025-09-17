@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI HUB Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">AI HUB</div>
+      <div id="auth-area"></div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-content">
+          <h1>당신의 AI 데이터 허브</h1>
+          <p>10개 카테고리, 손쉬운 검색, 그리고 추천 데이터로 빠르게 시작하세요.</p>
+          <div class="hero-actions">
+            <a href="#search" class="btn primary">지금 검색하기</a>
+            <a href="#recommended" class="btn ghost">추천 데이터 보기</a>
+          </div>
+        </div>
+      </section>
+      <section class="panel">
+        <h2><span class="icon login"></span> 로그인</h2>
+        <form id="login-form">
+          <input type="email" name="email" placeholder="이메일" required />
+          <input type="password" name="password" placeholder="비밀번호" required />
+          <button type="submit">로그인</button>
+          <div id="login-msg" class="msg"></div>
+        </form>
+      </section>
+
+      <section class="panel" id="recommended">
+        <div class="panel-header">
+          <h2><span class="icon star"></span> 추천 데이터</h2>
+          <button onclick="refreshRecommended()">추천 새로고침</button>
+        </div>
+        <div id="recommended-list" class="results" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))"></div>
+      </section>
+
+      <section class="panel" id="search">
+        <h2><span class="icon search"></span> 데이터 검색</h2>
+        <div class="controls">
+          <input id="q" placeholder="검색어를 입력하세요" />
+          <select id="category"></select>
+          <button id="search-btn">검색</button>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+
+    <footer class="footer">샘플 데모 — 로컬에서 실행</footer>
+
+    <script src="/main.js" type="module"></script>
+  </body>
+  </html>
