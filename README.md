@@ -1,3 +1,6 @@
+<img width="1907" height="906" alt="image" src="https://github.com/user-attachments/assets/a3b413ec-9ce0-4470-b334-7c7a83eb9812" />
+
+
 AI Hub — Minimal Full‑Stack Demo
 
 Features
